@@ -14,3 +14,14 @@ Un JSF es similar a cualquier otra aplicación web basada en la tecnología de J
 Hay controladores que se pueden utilizar para realizar actions.UI usuario puede ser creado por los autores de páginas web y la lógica de negocio puede ser utilizado por los granos gestionados.
 
 JSF proporciona varios mecanismos para la prestación de un componente individual. Es hasta el diseñador de páginas web para recoger la representación deseada, y el desarrollador de aplicaciones no necesita saber qué mecanismo se utiliza para representar un componente JSF interfaz de usuario.
+
+###Ciclo de Vida
+
+JSF ciclo de vida de la aplicación consiste en seis fases que son las siguientes
+
+* Restaurar vista fase
+* Aplicar los valores de fase de solicitud; eventos de procesos
+* Validaciones de proceso de fase; eventos de procesos
+* Actualización modelo de valores de fase; eventos de procesos
+* Invoque fase de aplicación; eventos de procesos
+* Render fase de respuesta
