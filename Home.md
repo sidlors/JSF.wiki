@@ -25,3 +25,6 @@ JSF ciclo de vida de la aplicación consiste en seis fases que son las siguiente
 * Actualización modelo de valores de fase; eventos de procesos
 * Invoque fase de aplicación; eventos de procesos
 * Render fase de respuesta
+
+![](http://www.tutorialspoint.com/jsf/images/jsf_life_cycle.jpg)
+
