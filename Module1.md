@@ -61,8 +61,6 @@ Si no se especifica el atributo de nombre, el nombre de bean gestionado por defe
 
 Si "eager" se establece en "verdadera" el bean sera creado antes de que se solicite.si se marca la inicialización "lazy" se creará el bean sólo hasta que se solicita.
 
-El siguiente código va en helloAjax.xhtml.
-Creamos un input text con **\<h:inputText\>** . y usamos en un \<h:commandButton\> para llamar al \<f:ajax\>.
 
 ###Anotaciones Alcance
 
@@ -75,6 +73,12 @@ Anotaciones Alcance establecen el alcance para el bean gestionado. Si no se espe
 * @ApplicationScoped bean lives as long as the web application lives. It gets created upon the first HTTP request or when the web application starts up and the eager=true attribute is set in @ManagedBean and gets destroyed when the web application shuts down.
 * @CustomScoped bean lives as long as the bean's entry in the custom Map which is created for this scope lives.
 
+
+
+
+
+El siguiente código va en helloAjax.xhtml.
+Creamos un input text con **\<h:inputText\>** . y usamos en un **\<h:commandButton\>** para llamar al **\<f:ajax\>**.
 
 
 ```html
