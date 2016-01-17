@@ -1,3 +1,8 @@
+##JSF Inject Managed Beans Example
+###@ManagedProperty Annotation
+
+JSF is a simple static Dependency Injection(DI) framework. @ManagedProperty annotation marks a managed bean's property to be injected in another managed bean.
+
 The following code shows how to do bean injection. We define a message bean first, it has a string property which stores the message.
 
 ```java
@@ -36,7 +41,7 @@ Example
 The following code is from UserBean.java.
 
 
-```
+```java
 package com.java2s.common;
 
 import java.io.Serializable;
