@@ -17,3 +17,69 @@ En Ajax se realizan intercambios de datos con el servidor actualizando solo part
 |onerror|	The name of a JavaScript callback function in case of an error during the Ajax request.|
 |onevent|	The name of a JavaScript callback function to handle UI events.|
 |render|	A space-separated list of IDs of components that will be updated after an Ajax request.|
+
+```java
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.SessionScoped;
+
+import java.io.Serializable;
+
+@ManagedBean
+@SessionScoped
+public class UserBean implements Serializable {
+
+  private static final long serialVersionUID = 1L;
+  
+  private String name;
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+  
+  public String getSayWelcome(){
+    if("".equals(name) || name ==null){
+      return "Null Message";
+    }else{
+      return "Ajax message : Welcome " + name;
+    }
+  }
+  
+}
+```
+
+El siguiente codigo va en helloAjax.xhtml.
+Creamos un input text con **\<h:inputText\>** . y usamos en un \<h:commandButton\> para llamar al \<f:ajax\>.
+
+
+```html
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://java.sun.com/jsf/core"      
+      xmlns:h="http://java.sun.com/jsf/html">
+  
+    <h:body>
+      <h:form>
+      
+        <h:inputText id="name" value="#{userBean.name}"></h:inputText>
+        <h:commandButton value="Welcome Me">
+           <f:ajax execute="name" render="output" />
+        </h:commandButton>
+        
+        <h2><h:outputText id="output" value="#{userBean.sayWelcome}" /></h2>
+        
+      </h:form>
+
+  </h:body>
+</html>
+```
+
+Lo probamos con: 
+
+***http://localhost:8080/JavaServerFaces/helloAjax.jsf***
+
