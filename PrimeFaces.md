@@ -67,8 +67,42 @@ O, si se basan en callbacks, se puede dar forma fácilmente un diálogo modal qu
 ```
 
 
-Esto fue sólo una pequeña introducción en PrimeFaces AJAX Core. Via PrimeFaces Escaparate se puede explorar más utilerias tales como Polls, RemoteCommand,  partial submit, y así sucesivamente.
+Esto fue sólo una pequeña introducción en PrimeFaces AJAX Core.  PrimeFaces puede explorar más utilerias tales como Polls, RemoteCommand,  partial submit,etc...
 
+###Inputs
 
+Para recoger los datos del usuario, PrimeFaces viene con más de 25 componentes dedicados. Puedes pensar en un componente de entrada ... y PrimeFaces lo tiene! Podemos decir que en la primera categoría de componentes de entrada tenemos los componentes que existen en JSF también, como <h: inputText />, <h: selectManyCheckbox />, <h: selectOneMenu />, <h: inputTextarea /> , y así. 
 
+Cada uno de estos componentes ha sido mejorada por PrimeFaces y mejorado con más características y atributos. Por ejemplo, PrimeFaces InputText extiende InputText estándar con capacidades de desollar, mientras que el PrimeFaces SelectManyMenu ofrece una versión avanzada de SelectManyMenu estándar que nos permite mostrar casillas de verificación, imágenes, y similares, en la lista de elementos a través de <p: ​​Columna />. 
 
+El PrimeFaces InputTextarea extiende InputTextarea estándar con AutoComplete AUTORESIZE, caracteres restantes mostrador, y características de tematización. 
+
+En la segunda categoría de componentes de entrada, tenemos componentes que no existen en el núcleo JSF; algunos de ellos no existe en otras extensiones JSF, tampoco. Estos componentes son poderosos y cada uno de ellos se implementa como un componente del lado del servidor web de alto rendimiento. Por ejemplo, se necesita un calendario fresco en su página? Simplemente tratar el componente PrimeFaces Calendario. Entre otros, se puede elegir entre el calendario en línea:
+
+```xhtml
+<p:calendar id="inline" value="#{fooBean.fooDate}"     mode="inline" />
+```
+
+Un popup calendar:
+
+```xhtml
+<p:calendar id="popup" value="#{fooBean.fooDate}" />
+```
+
+solo la leccion de tiempo:
+
+```xhtml
+<p:calendar id="time" value="#{fooBean.fooDate}" pattern="HH:mm" timeOnly="true" />
+```
+
+O, tal vez necesitamos un componente con buen aspecto de calificación. 
+¿Hay en PrimeFaces componente de rating de callback, cancelacion y de sólo lectura? 
+
+El siguiente fragmento de código hará que un componente de calificación con opcion de cancelacion de voto AJAX:
+
+```xhtml
+<p:rating value="#{fooBean.fooRatingValue}">
+   <p:ajax event="rate" listener="#{fooBean.onrate}"   update="..." />
+   <p:ajax event="cancel" listener="#{fooBean.oncancel}"  update="..." />
+</p:rating>
+```
